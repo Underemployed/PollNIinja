@@ -1,34 +1,22 @@
 <script>
-	 let firstname = "Dylan";
-	 let lastname = "James"
-	 let beltColor = "black";
 
-	//  reactive value
-	$: fullname = `${firstname} ${lastname}`;
-	// single reactive logging - logs when changes
-
-	$: console.log(red);
-	// multi reactive
-	// logs when one variable changes
-	$: {
-		console.log(firstname);
-		console.log(lastname);
-	};
-
-	 const updateBelt = () => {
-		beltColor = "Rainbow";
-	 }
-	 const handleInput = (e) => {
-		beltColor = e.target.value;
-	 }
+let people = [
+		{ name: 'yoshi', beltColour: 'black', age: 25, id: 1 },
+		{ name: 'mario', beltColour: 'orange', age: 45, id: 2 },
+		{ name: 'luigi', beltColour: 'brown', age: 35, id: 3 }
+  ];
+	
 </script>
 
 <main>
-	<h1>Hello {fullname}!</h1>
-	<p style="color:{beltColor}">{beltColor} belt!</p>
-		<input type="text" placeholder="FirstName" bind:value={firstname}>
-		<input type="text" placeholder="LastName" bind:value={lastname}>
-	 <input type="text" placeholder="BeltColor" bind:value={beltColor}>
+{#each people as person (person.id)}
+<div>
+	<h4>{person.name}</h4>
+	<p>{person.beltColour}, age: {person.age}</p>
+</div>
+{:else}
+	<p>There is nothing to show...</p>
+{/each}
 
 </main>
 
