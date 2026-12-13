@@ -6,6 +6,12 @@ let people = [
 		{ name: 'luigi', beltColour: 'brown', age: 35, id: 3 }
   ];
 	
+const handleClick = (id) => {
+	// delete person ig
+	people = people.filter((person) => person.id!=id)
+	// svelte only updates on reassigning explicitily
+	console.log(id);
+}
 </script>
 
 <main>
@@ -13,6 +19,10 @@ let people = [
 <div>
 	<h4>{person.name}</h4>
 	<p>{person.beltColour}, age: {person.age}</p>
+	<button on:click={()=> {
+		// console.log("clicked me");
+		handleClick(person.id);
+	}}>delete</button>
 </div>
 {:else}
 	<p>There is nothing to show...</p>
